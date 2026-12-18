@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>War of Kingdoms — The Chronicles of Ansaj</title>
+<link rel="stylesheet" href="./css/game.css">
+
+<style>
+#cinematic{background:radial-gradient(ellipse at center,#170d21f7,#030207fa);padding:2vh 2vw;overflow:auto;align-items:center;justify-content:center}
+#cinematic .comic-screen-inner{width:min(1500px,96vw);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin:auto}
+#cinematic .comic-art{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border:1px solid #a77a4b;box-shadow:0 0 38px #7e36a855}
+#cinematic #cineText{max-width:1000px;margin:2px auto;color:#d9cbdc;font:14px/1.55 Cinzel,serif}
+#cinematic #continueLevel{width:auto;min-width:260px;margin-top:3px}
+#finalWedding{background:#07030df5;overflow:auto;display:block;padding:3vh 3vw;text-align:center}
+#finalWedding .ending-inner{max-width:1500px;margin:auto}
+#finalWedding img{width:100%;height:auto;max-height:78vh;object-fit:contain;border:1px solid #a77a4b;box-shadow:0 0 45px #a33de055}
+#finalWedding h2{margin:10px 0;color:#e8c987}
+#finalWedding p{font:14px/1.8 Cinzel,serif;color:#dfd1e4}
+#finalWedding button{display:inline-block;text-align:center;width:auto;min-width:220px}
+@media(max-width:850px){#cinematic{padding:1vh 2vw}#cinematic .comic-art{max-height:58vh}#finalWedding img{max-height:60vh}}
+</style>
+
+</head>
+<body>
+<div id="game" aria-label="Igralno polje"></div><div id="veil"></div><div id="overlay"></div>
+<div id="loading" role="status">SUMMONING THE KINGDOMS…</div><button id="muteBtn" type="button" aria-pressed="false" aria-label="Izklopi zvok">♪ SOUND ON</button>
+<section id="menu" class="screen">
+ <div class="panel">
+  <div class="eyebrow">THE CHRONICLES OF ANSAJ</div>
+  <h1>WAR OF<span>KINGDOMS</span></h1>
+  <div class="rule"></div><p class="sub">ELEVEN KINGDOMS. ONE QUEEN.</p>
+  <p class="goal">Ansaj se mora prebiti skozi enajst kraljestev in razkriti skrivnost Nocthyra. Premagaj vsakega poveljnika, preživi zadnji preizkus in odkrij konec vojne.</p><p class="control-summary">W A S D · premikanje &nbsp; | &nbsp; SHIFT · tek / počep<br>MIŠKA · pogled &nbsp; | &nbsp; LEVI KLIK · napad<br>DESNI KLIK · magija &nbsp; | &nbsp; E · orožje &nbsp; | &nbsp; ESC · pavza</p><button id="start">✦ &nbsp; START GAME</button><br>
+  <button id="tutorialBtn">✧ &nbsp; TUTORIAL</button><br>
+  <button id="closeBtn">✕ &nbsp; CLOSE GAME</button>
+  <div class="small">A WORLD BUILT ON WAR AND BETRAYAL<br>11 KINGDOMS · 1 FORBIDDEN SECRET</div>
+ </div>
+</section>
+<section id="story" class="screen hidden"><div class="storybox">
+ <div class="eyebrow">THE WORLD AFTER THE FALL</div><h2>WHEN THE SUN DIED</h2>
+ <p>Once, the world was alive with light. Then the sun shattered, and its final fire faded into an endless violet night.</p>
+ <p>From the ruins rose twelve kingdoms. Each claimed a different power. Each desired the throne of Askharion.</p>
+ <p>Ansaj, Queen of Chaos, wears an ancient necklace whose hidden gem is the source of her power. Eleven rulers now march against her.</p>
+ <p>Tonight, the first enemy has crossed her borders.</p>
+ <div class="hint">PRESS ENTER TO CONTINUE</div>
+ </div></section>
+<section id="tutorial" class="screen hidden"><div class="storybox"><div class="eyebrow">FIELD MANUAL</div><h2>HOW TO SURVIVE</h2>
+ <p><b>W A S D</b> — Move &nbsp; · &nbsp; <b>SHIFT</b> — Sprint / crouch toggle<br>
+ <b>MOUSE MOVE</b> — Look around (click game to capture mouse)<br>
+ <b>LEFT MOUSE BUTTON</b> — Attack with equipped weapon<br>
+ <b>RIGHT MOUSE BUTTON</b> — Cast Chaos magic (10 second cooldown)<br>
+ <b>E</b> — Change weapon &nbsp; · &nbsp; <b>ESC</b> — Pause</p>
+ <p>Defeat the enemy commander. Your army fights in the distance, but this duel is yours alone.</p>
+ <button id="tutorialBack">RETURN</button></div></section>
+<section id="pause" class="screen hidden"><div class="storybox"><div class="eyebrow">THE BATTLE IS SUSPENDED</div><h2>PAUSED</h2><button id="resume">RESUME</button><br><button id="restart">RESTART LEVEL</button><br><button id="toMenu">QUIT TO MENU</button></div></section>
+<section id="dead" class="screen hidden"><div class="storybox"><div class="eyebrow">ASKHARION HAS NOT FALLEN</div><h2>THE QUEEN HAS FALLEN</h2><p>The battle is lost. The war is not over.</p><button id="retry">RESTART LEVEL</button><br><button id="deadMenu">QUIT GAME</button></div></section>
+<section id="cinematic" class="screen hidden">
+ <div class="comic-screen-inner">
+  <div class="eyebrow" id="cineEyebrow">THE FALL OF THE KINGDOM</div>
+  <h2 id="cineTitle">A KINGDOM FALLS</h2>
+  <img id="comicArt" class="comic-art" src="./assets/comic-12.png" alt="Comic epilogue: the mysterious observer watches Ansaj's victory">
+  <p id="cineText">The war has ended. The mysterious observer remains in the shadows.</p>
+  <div class="hint" id="cineHint">THE BATTLE’S LAST MOMENTS…</div>
+  <button id="continueLevel" class="hidden">CONTINUE TO THE NEXT KINGDOM</button>
+ </div>
+</section>
+<section id="finalWedding" class="screen hidden">
+ <div class="ending-inner">
+  <div class="eyebrow">THE FINAL CHAPTER · NOCTHYR</div>
+  <h2>THE WAR ENDS. THEIR STORY BEGINS.</h2>
+  <img src="./assets/comic-13.png" alt="Comic ending: Ansaj and the mysterious king are married">
+  <p>Ansaj falls in Nocthyr. The king who watched her through every war reveals the truth; defeat gives way to love, and their wedding unites Askharion and Nocthyr.</p>
+  <button id="endingToMenu">RETURN TO THE MAIN MENU</button>
+ </div>
+</section>
+<div id="hud"><div class="hudtop"><div class="hudlabel">ANSAJ · QUEEN OF ASKARHION</div><div id="levelLabel" style="font:11px Cinzel,serif;color:#c69be4;letter-spacing:2px;margin-bottom:8px">LEVEL 1 / 11 · NORDRAK</div><div class="bar"><div id="hp" class="fill"></div></div></div>
+ <div id="magic">CHAOS MAGIC · <span id="cool">READY</span></div>
+ <div id="enemyHud"><div class="hudlabel">CHAMPION OF NORDRAK</div><div class="bar"><div id="ehp" class="fill"></div></div></div>
+ <div id="weapon">EQUIPPED · <span id="weaponName">DAGGER</span></div>
+ <div id="controls">W A S D · MOVE &nbsp; SHIFT · SPRINT<br>MOUSE MOVE · LOOK &nbsp; LEFT CLICK · WEAPON ATTACK<br>RIGHT CLICK · CHAOS MAGIC (10s COOLDOWN)<br>E · CYCLE WEAPON &nbsp; ESC · PAUSE / RELEASE MOUSE</div><div id="cross"></div><div id="toast"></div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body></html>
